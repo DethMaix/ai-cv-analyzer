@@ -19,7 +19,7 @@ const resume = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if(!isLoading && auth.isAuthenticated) navigate(`auth?next=/resume/${id}`);
+    if(!isLoading && !auth.isAuthenticated) navigate(`auth?next=/resume/${id}`);
   }, [isLoading]);
 
   useEffect(() => {
@@ -41,7 +41,7 @@ const resume = () => {
 
       const imageBlobUrl = URL.createObjectURL(imageBlob);
       setImageUrl(imageBlobUrl);
-
+      console.log(data);
       setFeedback(data.feedback);
     }
    
@@ -77,7 +77,7 @@ const resume = () => {
           {feedback ? (
             <div className="flex flex-col gap-8 animate-in fade-in duration-1000">
               <Summary feedback={feedback}/>
-              <ATS score={feedback.ATS.score} tips={feedback.ATS.tips}/>
+              <ATS score={feedback.ATS.score} suggestions={feedback.ATS.tips}/>
               <Details feedback={feedback}/>
             </div>
           ) : (
